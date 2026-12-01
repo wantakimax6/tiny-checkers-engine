@@ -17,7 +17,7 @@ K=tuple(12-2*abs(((q%4)*2+q//4%2)-3.5)-2*abs(q//4-3.5)for q in range(32))
 def T(p,b,m):
  return[[sum(b+(-p[(i*8+k)^31]if m else p[i*8+k])for k in range(8)if v>>k&1)for v in range(256)]for i in range(4)]
 TT=[T(*a)for a in((P,100,0),(K,200,0),(P,-100,1),(K,-200,1))]
-D=0;B=50000;G={}
+D=0;B=50000;G={};J=[0]*64
 L=lambda m:-m[2]
 class O(Exception):pass
 def ck():
@@ -76,7 +76,7 @@ def qs(b,s,a,c,p,n):
  if v>a:a=v
  if p>32:return a
  z=gc(b,s)
- if not z:return -100000+p if not hq(b,s) else a
+ if not z:return -1e5+p if not hq(b,s) else a
  z.sort(key=L)
  for m in z:
   v=-qs(m[1],1-s,-c,-a,p+1,0)
@@ -93,14 +93,14 @@ def sr(b,s,d,a,c,p,n):
   if e[2]==1 and e[1]>=c:return e[1]
   if e[2]==2 and e[1]<=a:return e[1]
  z=gm(b,s)
- if not z:return -100000+p
- z.sort(key=L);a0=a;v=-100000
+ if not z:return -1e5+p
+ z.sort(key=lambda m:L(m)-(m[0]==J[p])*999);a0=a;v=-1e5
  for m in z:
   w=-sr(m[1],1-s,d-1,-c,-a,p+1,0 if m[3] else n+1)
   if w>v:v=w
   if v>a:a=v
-  if a>=c:break
- f=2 if v<=a0 else 1 if v>=c else 0
+  if a>=c:J[p]=m[0];break
+ f=2*(v<=a0)or 1*(v>=c)
  if len(G)<3e5:G[k]=(d,v,f)
  return v
 def pp(p):
@@ -120,9 +120,9 @@ def cm(p,l):
  for d in range(1,41):
   q.sort(key=lambda i:-sc[i])
   try:
-   a=-100000;bw=w;cs=[0]*len(z)
+   a=-1e5;bw=w;cs=[0]*len(z)
    for i in q:
-    w2=z[i];v=-sr(w2[1],1-s,d-1,-100000,-a,1,0 if w2[3] else n+1);cs[i]=v
+    w2=z[i];v=-sr(w2[1],1-s,d-1,-1e5,-a,1,0 if w2[3] else n+1);cs[i]=v
     if v>a:a=v;bw=w2
    w,sc=bw,cs
   except O:break
